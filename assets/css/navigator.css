@@ -1,0 +1,200 @@
+/** EVO Tabs storefront runtime. */
+.evo-pn__nav {
+	position: relative;
+	z-index: 30;
+	width: min(100%, var(--evo-pn-content-width, 100%));
+	margin-inline: auto;
+	box-sizing: border-box;
+	background: var(--evo-tabs-background, transparent);
+	border: var(--evo-tabs-border-width, 0) solid var(--evo-tabs-border-color, transparent);
+	color: var(--evo-tabs-text-color, #151525);
+	overflow-x: auto;
+	overflow-y: hidden;
+	overscroll-behavior-inline: contain;
+}
+.evo-pn__nav.evo-pn--sticky-enabled {
+	position: sticky;
+	top: var(--evo-tabs-total-offset, var(--evo-tabs-sticky-offset, 0px));
+}
+.evo-pn__nav.is-stuck { background: var(--evo-tabs-sticky-background, transparent); }
+.evo-pn__nav.is-stuck[data-evo-tabs-shadow="true"] { box-shadow: 0 8px 20px rgba(21, 21, 37, 0.09); }
+.evo-pn__sticky-marker { display: block; width: 100%; height: 0; }
+.evo-pn__nav.evo-pn--sticky {
+	position: fixed;
+	top: var(--evo-tabs-total-offset, var(--evo-tabs-sticky-offset, 0px));
+	margin-inline: 0;
+}
+.evo-pn__list {
+	display: flex;
+	align-items: center;
+	justify-content: var(--evo-tabs-alignment, center);
+	flex-wrap: nowrap;
+	gap: var(--evo-tabs-gap, 32px);
+	min-width: 100%;
+	min-height: var(--evo-tabs-height, 56px);
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0 var(--evo-tabs-padding-inline, 24px);
+	list-style: none;
+}
+.evo-pn__nav[data-evo-tabs-overflow="wrap"] { overflow: visible; }
+.evo-pn__nav[data-evo-tabs-overflow="wrap"] .evo-pn__list { flex-wrap: wrap; }
+.evo-pn__nav[data-evo-tabs-overflow="scroll"] {
+	overflow-x: auto;
+	padding-bottom: 12px;
+	scrollbar-width: thin;
+	scrollbar-color: transparent transparent;
+}
+.evo-pn__nav[data-evo-tabs-overflow="scroll"]::-webkit-scrollbar { height: 10px; }
+.evo-pn__nav[data-evo-tabs-overflow="scroll"]::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.evo-pn__nav[data-evo-tabs-overflow="scroll"]::-webkit-scrollbar-track {
+	margin-inline: 12px;
+	background: transparent;
+	border-radius: 999px;
+}
+.evo-pn__nav[data-evo-tabs-overflow="scroll"]::-webkit-scrollbar-thumb {
+	min-width: 42px;
+	background: transparent;
+	border: 2px solid transparent;
+	border-radius: 999px;
+}
+.evo-pn__nav[data-evo-tabs-overflow="scroll"].is-scrollbar-near,
+.evo-pn__nav[data-evo-tabs-overflow="scroll"]:focus-within { scrollbar-color: #68b9f3 #e6f4ff; }
+.evo-pn__nav[data-evo-tabs-overflow="scroll"].is-scrollbar-near::-webkit-scrollbar-track,
+.evo-pn__nav[data-evo-tabs-overflow="scroll"]:focus-within::-webkit-scrollbar-track { background: #e6f4ff; }
+.evo-pn__nav[data-evo-tabs-overflow="scroll"].is-scrollbar-near::-webkit-scrollbar-thumb,
+.evo-pn__nav[data-evo-tabs-overflow="scroll"]:focus-within::-webkit-scrollbar-thumb { background: #68b9f3; border-color: #e6f4ff; }
+.evo-pn__nav[data-evo-tabs-overflow="scroll"].is-scrollbar-near::-webkit-scrollbar-thumb:hover,
+.evo-pn__nav[data-evo-tabs-overflow="scroll"]:focus-within::-webkit-scrollbar-thumb:hover { background: #0392fb; }
+.evo-pn__nav[data-evo-tabs-overflow="scroll"] .evo-pn__list {
+	width: max-content;
+	padding-inline: max(var(--evo-tabs-padding-inline, 24px), 16px);
+	flex-wrap: nowrap;
+}
+.evo-pn__menu-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	min-height: 44px;
+	margin: 6px 0;
+	padding: 6px max(var(--evo-tabs-padding-inline, 24px), 16px);
+	box-sizing: border-box;
+	background: var(--evo-tabs-menu-button-background, transparent);
+	border: 0;
+	color: var(--evo-tabs-menu-button-text-color, var(--evo-tabs-text-color, #151525));
+	font: inherit;
+	font-weight: 600;
+	text-align: start;
+	cursor: pointer;
+}
+.evo-pn__menu-toggle::after {
+	width: .55em;
+	height: .55em;
+	margin-inline: 12px 4px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	content: '';
+	transform: translateY(-.15em) rotate(45deg);
+	transition: transform 160ms ease;
+}
+.evo-pn__menu-toggle[aria-expanded="true"]::after { transform: translateY(.15em) rotate(225deg); }
+.evo-pn__menu-toggle[hidden] { display: none; }
+.evo-pn__menu-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.evo-pn__nav[data-evo-tabs-overflow="menu"] { overflow: visible; }
+.evo-pn__nav[data-evo-tabs-overflow="menu"] .evo-pn__list { display: none; }
+.evo-pn__nav[data-evo-tabs-overflow="menu"][data-evo-tabs-menu-open="true"] .evo-pn__list {
+	position: absolute;
+	top: 100%;
+	inset-inline: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	width: 100%;
+	min-width: 0;
+	min-height: 0;
+	max-height: min(60dvh, 360px);
+	gap: 4px;
+	padding-block: 8px;
+	background: #fff;
+	background: color-mix(in srgb, var(--evo-tabs-background, transparent), #fff 92%);
+	border: var(--evo-tabs-border-width, 0) solid var(--evo-tabs-border-color, transparent);
+	box-shadow: 0 8px 20px rgba(21, 21, 37, 0.12);
+	overflow-y: auto;
+	overscroll-behavior-y: contain;
+	scrollbar-gutter: stable;
+	-webkit-overflow-scrolling: touch;
+	z-index: 2;
+}
+.evo-pn__nav[data-evo-tabs-overflow="menu"] .evo-pn__item { width: 100%; }
+.evo-pn__nav[data-evo-tabs-overflow="menu"] .evo-pn__link { width: 100%; padding-inline: max(var(--evo-tabs-padding-inline, 24px), 16px); box-sizing: border-box; }
+.evo-pn__nav[data-evo-tabs-overflow="menu"] .evo-pn__configure { justify-content: center; }
+.evo-pn__item { flex: 0 0 auto; }
+/* Alignment controls the complete navigation row. An auto margin here used to
+ * override justify-content and made the editor control appear broken. */
+.evo-pn__item--action { margin-inline-start: 0; }
+.evo-pn__link {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding-block: 4px;
+	color: var(--evo-tabs-text-color, inherit);
+	text-decoration: none;
+}
+.evo-pn__link[data-evo-pn-section] {
+	padding-inline: var(--evo-tabs-tab-padding-inline, 0);
+	background: var(--evo-tabs-tab-background, transparent);
+	border: var(--evo-tabs-tab-border-width, 0) solid var(--evo-tabs-tab-border-color, transparent);
+	border-radius: var(--evo-tabs-tab-border-radius, 0);
+	box-sizing: border-box;
+}
+.evo-pn__link[data-evo-pn-section]:hover,
+.evo-pn__link[data-evo-pn-section]:focus-visible { background: var(--evo-tabs-tab-hover-background, transparent); }
+.evo-pn__link[data-evo-pn-section]::after {
+	position: absolute;
+	inset-inline-end: 0;
+	bottom: var(--evo-tabs-indicator-offset, 0px);
+	inset-inline-start: 0;
+	height: var(--evo-tabs-indicator-thickness, 2px);
+	background: var(--evo-tabs-indicator-color, #a26efc);
+	content: '';
+	opacity: 0;
+	transform: scaleX(0);
+	transform-origin: center;
+	transition: opacity 160ms ease, transform 160ms ease;
+}
+.evo-pn__item--active .evo-pn__link {
+	color: var(--evo-tabs-active-color, #a26efc);
+}
+.evo-pn__item--active .evo-pn__link[data-evo-pn-section] { background: var(--evo-tabs-tab-active-background, transparent); }
+.evo-pn__item--active .evo-pn__link[data-evo-pn-section]::after { opacity: 1; transform: scaleX(1); }
+.evo-pn__nav[data-evo-tabs-indicator="none"] .evo-pn__link[data-evo-pn-section]::after { display: none; }
+.evo-pn__nav[data-evo-tabs-indicator="pill"] .evo-pn__link[data-evo-pn-section] { z-index: 0; padding-inline: max(var(--evo-tabs-tab-padding-inline, 0px), .8em); border-radius: max(var(--evo-tabs-tab-border-radius, 0px), 999px); }
+.evo-pn__nav[data-evo-tabs-indicator="pill"] .evo-pn__link[data-evo-pn-section]::after { inset: 0; z-index: -1; width: auto; height: auto; border-radius: inherit; transform: scale(.92); }
+.evo-pn__nav[data-evo-tabs-indicator="pill"] .evo-pn__item--active .evo-pn__link[data-evo-pn-section]::after { opacity: .16; transform: scale(1); }
+.evo-pn__nav[data-evo-tabs-indicator="bar"] .evo-pn__link[data-evo-pn-section] { padding-inline-start: calc(.6em + var(--evo-tabs-indicator-thickness, 2px)); }
+.evo-pn__nav[data-evo-tabs-indicator="bar"] .evo-pn__link[data-evo-pn-section]::after { top: 20%; inset-inline-end: auto; bottom: 20%; inset-inline-start: 0; width: var(--evo-tabs-indicator-thickness, 2px); height: auto; transform: scaleY(0); }
+.evo-pn__nav[data-evo-tabs-indicator="bar"] .evo-pn__item--active .evo-pn__link[data-evo-pn-section]::after { transform: scaleY(1); }
+.evo-pn__link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.evo-pn__configure,
+.evo-pn__configure:hover,
+.evo-pn__configure:focus-visible {
+	padding: .75em 1.25em;
+	background: var(--evo-tabs-cta-background, #22232b);
+	border-radius: 6px;
+	color: var(--evo-tabs-cta-text-color, #fff);
+	font-weight: 600;
+	white-space: nowrap;
+}
+.single-product .woocommerce-tabs.wc-tabs-wrapper > ul.tabs,
+.single-product .woocommerce-tabs.wc-tabs-wrapper > ul.wc-tabs { display: none !important; }
+.single-product .woocommerce-tabs .woocommerce-Tabs-panel,
+.single-product .woocommerce-tabs .wc-tab { scroll-margin-top: var(--evo-tabs-scroll-offset, 80px); }
+@media (max-width: 767px) {
+	.evo-pn__nav[data-evo-tabs-overflow="scroll"] .evo-pn__list { width: max-content; justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.evo-pn__nav, .evo-pn__link { scroll-behavior: auto; transition: none; animation: none; }
+	.evo-pn__link[data-evo-pn-section]::after { transition: none; }
+}

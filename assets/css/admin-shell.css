@@ -1,0 +1,184 @@
+.evo-tabs-admin {
+	--evo-admin-sidebar: 250px;
+	--evo-admin-properties: 320px;
+	--evo-admin-command: 56px;
+	--evo-admin-status: 28px;
+	--evo-color-primary: #0392fb;
+	--evo-color-primary-strong: #016ebd;
+	--evo-color-primary-soft: #e6f4ff;
+	--evo-color-primary-soft-strong: #cde9fe;
+	--evo-color-ink: #102538;
+	--evo-color-muted: #5d7184;
+	--evo-color-line: #d8e7f2;
+	--evo-color-canvas: #f4f9fd;
+	margin-inline-start: 0;
+}
+.evo-tabs-admin > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.evo-tabs-admin__root { min-height: 600px; color: var(--evo-color-ink); }
+.evo-tabs-admin__app { display: grid; grid-template-columns: var(--evo-admin-sidebar) minmax(0, 1fr); min-height: calc(100vh - 64px); background: var(--evo-color-canvas); border: 1px solid var(--evo-color-line); }
+.evo-tabs-admin__sidebar { min-width: 0; overflow: hidden; padding: 22px 16px; background: #fff; border-inline-end: 1px solid var(--evo-color-line); }
+.evo-tabs-admin__brand { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 10px; margin: 0 6px 28px; overflow: hidden; }
+.evo-tabs-admin__brand img {
+	display: block !important;
+	width: 40px !important;
+	min-width: 40px;
+	max-width: 60px !important;
+	height: 40px !important;
+	min-height: 40px;
+	max-height: 60px !important;
+	object-fit: contain;
+}
+.evo-tabs-admin__brand > div { min-width: 0; display: grid; gap: 2px; }
+.evo-tabs-admin__brand strong { color: var(--evo-color-primary); font-size: 22px; font-weight: 900; }
+.evo-tabs-admin__brand strong span { padding: 2px 5px; border: 2px solid currentColor; border-radius: 5px; font-size: 12px; vertical-align: middle; }
+.evo-tabs-admin__brand small, .evo-tabs-admin__command small { color: var(--evo-color-muted); }
+.evo-tabs-admin__routes { display: grid; gap: 5px; }
+.evo-tabs-admin__route, .evo-tabs-admin__experience { width: 100%; min-height: 40px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--evo-color-ink); text-align: start; cursor: pointer; }
+.evo-tabs-admin__route { padding: 9px 12px; font-weight: 600; }
+.evo-tabs-admin__route.is-active { color: var(--evo-color-primary-strong); background: var(--evo-color-primary-soft); }
+.evo-tabs-admin__experience-list { margin-top: 32px; }
+.evo-tabs-admin__experience-list h2 { margin: 0 6px 10px; color: var(--evo-color-muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.evo-tabs-admin__experience { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; padding: 8px 10px; border-color: var(--evo-color-line); }
+.evo-tabs-admin__experience small { padding: 2px 8px; border-radius: 999px; background: #f0f1f6; color: var(--evo-color-muted); }
+.evo-tabs-admin__experience.is-active { border-color: var(--evo-color-primary); background: var(--evo-color-primary-soft); color: var(--evo-color-primary-strong); }
+.evo-tabs-admin__workspace { min-width: 0; display: grid; grid-template-rows: var(--evo-admin-command) minmax(0, 1fr) var(--evo-admin-status); }
+.evo-tabs-admin__command { display: grid; grid-template-columns: minmax(220px, 1fr) auto minmax(220px, 1fr); align-items: center; gap: 20px; padding: 0 20px; background: #fff; border-bottom: 1px solid var(--evo-color-line); }
+.evo-tabs-admin__product { display: grid; min-width: 0; }
+.evo-tabs-admin__product select { max-width: 320px; padding-block: 0; padding-inline: 0 24px; border: 0; background-color: transparent; color: var(--evo-color-ink); font-weight: 700; }
+.evo-tabs-admin__devices { display: flex; padding: 3px; border: 1px solid var(--evo-color-line); border-radius: 9px; }
+.evo-tabs-admin__devices button { min-width: 72px; min-height: 38px; border: 0; border-radius: 7px; background: transparent; cursor: pointer; }
+.evo-tabs-admin__devices button[aria-pressed="true"] { background: var(--evo-color-primary-soft); color: var(--evo-color-primary-strong); }
+.evo-tabs-admin__save { justify-self: end; min-height: 40px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--evo-color-primary-strong); color: #fff; font-weight: 700; }
+.evo-tabs-admin__save:disabled { opacity: .5; }
+.evo-tabs-admin__publish { justify-self: end; display: grid; gap: 3px; }
+.evo-tabs-admin__publish small { max-width: 230px; color: #b32d2e; text-align: end; }
+.evo-tabs-admin__body { min-width: 0; display: grid; grid-template-columns: minmax(480px, 1fr) var(--evo-admin-properties); }
+.evo-tabs-admin__canvas { position: sticky; top: 32px; align-self: start; min-width: 0; padding: 22px; outline: 0; }
+.evo-tabs-admin__edit-notice { display: flex; gap: 24px; padding: 13px 18px; border: 1px solid var(--evo-color-primary-soft-strong); border-radius: 7px; background: var(--evo-color-primary-soft); }
+.evo-tabs-admin__edit-notice span { flex: 1; }
+.evo-tabs-admin__edit-notice button, .evo-tabs-admin__edit-notice a { padding: 0; border: 0; background: transparent; color: var(--evo-color-primary-strong); cursor: pointer; text-decoration: none; }
+.evo-tabs-admin__preview { margin-top: 18px; padding: 20px; background: #fff; border: 1px solid var(--evo-color-line); border-radius: 10px; }
+.evo-tabs-admin__preview--native { position: relative; height: clamp(440px, calc(100vh - 230px), 760px); min-height: 0; overflow: auto; overflow-anchor: none; padding: 20px; background: #edf5fb; scrollbar-width: thin; scrollbar-color: #9da4b2 #d8e7f2; }
+.evo-tabs-admin__preview--native::-webkit-scrollbar { width: 10px; height: 10px; }
+.evo-tabs-admin__preview--native::-webkit-scrollbar-track { background: #d8e7f2; border-radius: 999px; }
+.evo-tabs-admin__preview--native::-webkit-scrollbar-thumb { min-height: 42px; background: #9da4b2; border: 2px solid #d8e7f2; border-radius: 999px; }
+.evo-tabs-admin__preview--native::-webkit-scrollbar-thumb:hover { background: #6f7787; }
+.evo-tabs-admin__preview-viewport { width: 100%; max-width: 100%; min-height: 580px; margin: 0 auto; overflow: clip; background: #fff; box-shadow: 0 12px 34px rgba(20, 24, 40, .1); transition: width .18s ease; }
+.evo-tabs-admin__canvas[data-device="tablet"] .evo-tabs-admin__preview-viewport { width: min(768px, 100%); }
+.evo-tabs-admin__canvas[data-device="mobile"] .evo-tabs-admin__preview-viewport { width: min(390px, 100%); }
+.evo-tabs-admin__native-preview { min-height: 580px; background: #fff; }
+.evo-tabs-admin__product-hero { display: grid; grid-template-columns: minmax(180px, 42%) minmax(220px, 1fr); gap: clamp(24px, 5vw, 72px); padding: clamp(24px, 5vw, 72px); }
+.evo-tabs-admin__product-media { aspect-ratio: 1 / 1; overflow: hidden; border-radius: 8px; background: #f1f2f6; }
+.evo-tabs-admin__product-media img { width: 100%; height: 100%; object-fit: cover; }
+.evo-tabs-admin__product-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, #eceef4, #f8f9fc); }
+.evo-tabs-admin__product-summary { align-self: center; min-width: 0; }
+.evo-tabs-admin__product-summary h2 { margin: 0 0 14px; font-size: clamp(26px, 4vw, 46px); line-height: 1.08; }
+.evo-tabs-admin__product-rating { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--evo-color-muted); }
+.evo-tabs-admin__product-price { margin: 20px 0; font-size: 24px; font-weight: 700; }
+.evo-tabs-admin__product-description { color: var(--evo-color-muted); line-height: 1.6; }
+.evo-tabs-admin__shared-navigation { display: contents; }
+.evo-tabs-admin__shared-navigation > .evo-pn__nav { margin-bottom: 14px; }
+.evo-tabs-admin__product-sections { display: grid; gap: 56px; padding: clamp(32px, 6vw, 80px); }
+.evo-tabs-admin__product-sections section { min-height: 180px; padding-top: 12px; border-top: 1px solid var(--evo-color-line); }
+.evo-tabs-admin__product-sections h3 { margin: 0 0 12px; font-size: 26px; }
+.evo-tabs-admin__canvas[data-device="mobile"] .evo-tabs-admin__product-hero { grid-template-columns: 1fr; gap: 24px; padding: 22px; }
+.evo-tabs-admin__canvas[data-device="mobile"] .evo-tabs-admin__product-sections { gap: 36px; padding: 28px 22px; }
+.evo-tabs-admin__preview-state { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; padding: 32px; background: rgba(255,255,255,.94); text-align: center; }
+.evo-tabs-admin__preview-nav { display: flex; align-items: center; gap: var(--evo-preview-gap, 28px); width: 100%; min-height: var(--evo-preview-height, 58px); padding: 0 var(--evo-preview-padding, 18px); overflow: hidden; border: var(--evo-preview-border-width, 2px) solid var(--evo-preview-border, var(--evo-color-primary)); border-radius: 8px; background: var(--evo-preview-bg, #fff); color: var(--evo-preview-text, var(--evo-color-ink)); text-align: start; cursor: pointer; }
+.evo-tabs-admin__preview-nav span { white-space: nowrap; }
+.evo-tabs-admin__preview-nav .is-current { position: relative; color: var(--evo-preview-active-text, var(--evo-color-primary)); line-height: calc(var(--evo-preview-height, 58px) - 12px); }
+.evo-tabs-admin__preview-nav .is-current::after { content: ""; position: absolute; inset-inline: 0; bottom: var(--evo-preview-indicator-offset, 0px); height: var(--evo-preview-indicator, 3px); border-radius: 999px; background: var(--evo-preview-indicator-color, var(--evo-color-primary)); }
+.evo-tabs-admin__preview-nav b { margin-inline-start: auto; padding: 10px 14px; border-radius: 7px; background: var(--evo-preview-cta-background, #22232b); color: #fff; white-space: nowrap; }
+.evo-tabs-admin__preview-empty, .evo-tabs-admin__empty { display: grid; place-content: center; min-height: 430px; max-width: 760px; margin: auto; text-align: center; }
+.evo-tabs-admin__eyebrow { margin: 0 0 6px; color: var(--evo-color-primary); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.evo-tabs-admin__preview-empty h2, .evo-tabs-admin__empty h2, .evo-tabs-admin__properties h2 { margin: 0 0 8px; }
+.evo-tabs-admin__preview-empty p:last-child, .evo-tabs-admin__empty p:last-child, .evo-tabs-admin__properties > p { color: var(--evo-color-muted); }
+.evo-tabs-admin__properties { position: sticky; top: 32px; align-self: start; max-height: calc(100vh - 64px); overflow-y: auto; overflow-anchor: none; box-sizing: border-box; padding: 24px; background: #fff; border-inline-start: 1px solid var(--evo-color-line); }
+.evo-tabs-admin__property-placeholder { margin-top: 22px; padding: 14px; border-radius: 8px; background: #f5f6fa; color: var(--evo-color-muted); }
+.evo-tabs-admin__property-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 20px -24px 0; padding: 0 18px; border-bottom: 1px solid var(--evo-color-line); }
+.evo-tabs-admin__property-tabs button { min-height: 42px; padding: 0 6px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--evo-color-muted); font-weight: 600; cursor: pointer; }
+.evo-tabs-admin__property-tabs button[aria-selected="true"] { border-bottom-color: var(--evo-color-primary); color: var(--evo-color-primary); }
+.evo-tabs-admin__property-tabs button:focus-visible { outline: 2px solid var(--evo-color-primary); outline-offset: -4px; }
+.evo-tabs-admin__property-panel { display: grid; gap: 0; margin-top: 0; }
+.evo-tabs-property-group { border-top: 1px solid var(--evo-color-line); }
+.evo-tabs-property-group summary { padding: 13px 0; font-weight: 700; cursor: pointer; }
+.evo-tabs-property { display: grid; gap: 8px; padding: 12px 0 16px; border-top: 1px solid #f0f1f5; }
+.evo-tabs-property__heading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.evo-tabs-property__heading label { font-weight: 600; }
+.evo-tabs-property__heading small { color: var(--evo-color-muted); text-align: end; }
+.evo-tabs-property input:not([type="checkbox"]), .evo-tabs-property select { width: 100%; min-height: 36px; }
+.evo-tabs-property__color { display: grid; grid-template-columns: 44px 1fr; gap: 8px; }
+.evo-tabs-property__color input[type="color"] { width: 44px; min-height: 36px; padding: 2px; }
+.evo-tabs-property__reset { justify-self: start; padding: 0; border: 0; background: transparent; color: var(--evo-color-primary); cursor: pointer; }
+.evo-tabs-property__reset--tabs { margin: 4px 0 16px; }
+.evo-tabs-property__help { color: var(--evo-color-muted); line-height: 1.4; }
+.evo-tabs-property__error { min-height: 1em; margin: 0; color: #b32d2e; font-size: 12px; }
+.evo-tabs-property__collection { display: grid; gap: 12px; }
+.evo-tabs-property__item { display: grid; gap: 10px; padding: 13px; border: 1px solid var(--evo-color-line); border-radius: 8px; background: #fafbfe; }
+.evo-tabs-property__item.is-unavailable { opacity: .65; }
+.evo-tabs-property__item-heading { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.evo-tabs-property__item-heading small { color: var(--evo-color-muted); }
+.evo-tabs-property__item label:not(.evo-tabs-property__visibility) { display: grid; gap: 5px; font-weight: 600; }
+.evo-tabs-property__visibility { display: flex; gap: 7px; align-items: center; }
+.evo-tabs-property__item-actions { display: flex; gap: 6px; }
+.evo-tabs-property__item-actions button:first-child { margin-inline-end: auto; }
+.evo-tabs-admin__statusbar { display: flex; justify-content: space-between; align-items: center; padding: 0 16px; background: #fff; border-top: 1px solid var(--evo-color-line); color: var(--evo-color-muted); font-size: 12px; }
+.evo-tabs-admin__fatal { margin: 20px; padding: 16px; border-inline-start: 4px solid #d63638; background: #fff; }
+.evo-tabs-admin__diagnostics { max-width: 760px; margin: 24px auto; padding: 28px; border: 1px solid var(--evo-color-line); border-radius: 10px; background: #fff; }
+.evo-tabs-admin__diagnostics dl { display: grid; grid-template-columns: 130px 1fr; gap: 10px 18px; }
+.evo-tabs-admin__diagnostics dt { color: var(--evo-color-muted); font-weight: 600; }
+.evo-tabs-admin__diagnostics dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 1023px) {
+	.evo-tabs-admin__app { grid-template-columns: 72px minmax(0, 1fr); }
+	.evo-tabs-admin__sidebar { padding-inline: 8px; }
+	.evo-tabs-admin__brand small, .evo-tabs-admin__route, .evo-tabs-admin__experience-list { overflow: hidden; }
+	.evo-tabs-admin__body { grid-template-columns: minmax(480px, 1fr); }
+	.evo-tabs-admin__properties { position: fixed; z-index: 20; inset-inline-end: 0; top: 88px; bottom: 28px; width: var(--evo-admin-properties); box-sizing: border-box; box-shadow: -10px 0 30px rgba(20, 24, 40, .12); transform: translateX(100%); }
+	html[dir="rtl"] .evo-tabs-admin__properties { box-shadow: 10px 0 30px rgba(20, 24, 40, .12); transform: translateX(-100%); }
+}
+@media (max-width: 781px) {
+	.evo-tabs-admin__app { grid-template-columns: minmax(0, 1fr); }
+	.evo-tabs-admin__sidebar { display: none; }
+	.evo-tabs-admin__command { grid-template-columns: 1fr auto; }
+	.evo-tabs-admin__devices { display: none; }
+	.evo-tabs-admin__canvas { top: 46px; }
+	.evo-tabs-admin__canvas::before { content: none; }
+}
+
+.evo-tabs-admin__bootstrap-state { max-width: 620px; margin: 64px auto; padding: 28px; background: #fff; border: 1px solid #e4e6ef; border-radius: 10px; text-align: center; }
+.evo-tabs-admin__bootstrap-state h2 { margin-top: 0; }
+
+.evo-tabs-admin__drawer-trigger, .evo-tabs-admin__drawer-close { display: none; }
+@media (max-width: 1023px) {
+	.evo-tabs-admin__drawer-trigger--properties { display: block; position: fixed; z-index: 19; inset-inline-end: 16px; bottom: 42px; min-height: 40px; }
+	.evo-tabs-admin__properties.is-open { transform: translateX(0); }
+	html[dir="rtl"] .evo-tabs-admin__properties.is-open { transform: translateX(0); }
+	.evo-tabs-admin__properties .evo-tabs-admin__drawer-close { display: block; min-height: 40px; margin: 0 0 18px auto; }
+}
+@media (max-width: 781px) {
+	.evo-tabs-admin__drawer-trigger--menu { display: block; position: fixed; z-index: 19; inset-inline-start: 16px; bottom: 42px; min-height: 40px; }
+	.evo-tabs-admin__sidebar { display: block; position: fixed; z-index: 30; inset-block: 32px 0; inset-inline-start: 0; width: min(86vw, 320px); box-sizing: border-box; transform: translateX(-100%); transition: transform .18s ease; }
+	html[dir="rtl"] .evo-tabs-admin__sidebar { transform: translateX(100%); }
+	.evo-tabs-admin__sidebar.is-open { transform: translateX(0); }
+	html[dir="rtl"] .evo-tabs-admin__sidebar.is-open { transform: translateX(0); }
+	.evo-tabs-admin__sidebar .evo-tabs-admin__drawer-close { display: block; min-height: 40px; margin: 0 0 18px auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.evo-tabs-admin__sidebar, .evo-tabs-admin__properties, .evo-tabs-admin__preview-viewport { transition: none; }
+}
+
+/* QA33: compact Free editor and non-destructive preview expansion. */
+.evo-tabs-admin__app.is-single-experience, .evo-tabs-admin__app.is-preview-expanded { grid-template-columns: minmax(0, 1fr); }
+.evo-tabs-admin__app.is-single-experience .evo-tabs-admin__sidebar, .evo-tabs-admin__app.is-single-experience .evo-tabs-admin__drawer-trigger--menu, .evo-tabs-admin__app.is-preview-expanded .evo-tabs-admin__sidebar, .evo-tabs-admin__app.is-preview-expanded .evo-tabs-admin__properties, .evo-tabs-admin__app.is-preview-expanded .evo-tabs-admin__drawer-trigger { display: none; }
+.evo-tabs-admin__app.is-preview-expanded .evo-tabs-admin__body { grid-template-columns: minmax(0, 1fr); }
+.evo-tabs-admin__workspace { grid-template-rows: auto minmax(0, 1fr) var(--evo-admin-status); }
+.evo-tabs-admin__command { padding-block: 12px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; }
+.evo-tabs-admin__publish .evo-tabs-admin__scope, .evo-tabs-admin__save-status { color: var(--evo-color-muted); font-size: 12px; text-align: end; }
+.evo-tabs-admin__body { grid-template-columns: minmax(0, 1fr) var(--evo-admin-properties); }
+.evo-tabs-admin__edit-notice { flex-wrap: wrap; gap: 12px; }
+.evo-tabs-admin__preview-viewport { container-type: inline-size; }
+.evo-tabs-admin__product-hero { grid-template-columns: minmax(0, 42%) minmax(0, 1fr); gap: 24px; padding: 24px; }
+.evo-tabs-admin__product-summary { overflow-wrap: anywhere; }
+@container (max-width: 520px) { .evo-tabs-admin__product-hero { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1023px) { .evo-tabs-admin__body { grid-template-columns: minmax(0, 1fr); } .evo-tabs-admin__command { grid-template-columns: minmax(0, 1fr) auto; } .evo-tabs-admin__publish { grid-column: 1 / -1; } }
+@media (max-width: 781px) { .evo-tabs-admin__devices { display: flex; flex-wrap: wrap; } .evo-tabs-admin__command { grid-template-columns: minmax(0, 1fr); } }

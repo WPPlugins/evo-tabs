@@ -1,0 +1,42 @@
+/**
+ * Generic WooCommerce layout contract for EVO Product Navigator.
+ *
+ * Free Minimal renders after the gallery/summary product hero. The layout
+ * rules make that hook output span the product wrapper in float, flex, and
+ * grid-based WooCommerce themes.
+ */
+.single-product .evo-pn.evo-pn__nav,
+.single-product .evo-pn__sticky-marker {
+	display: block;
+	clear: both;
+	float: none;
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	grid-column: 1 / -1;
+	flex: 0 0 100%;
+}
+
+.single-product .evo-pn.evo-pn__nav {
+	position: relative;
+	z-index: 30;
+}
+
+.single-product .evo-pn__sticky-marker[hidden] {
+	display: none;
+}
+
+.single-product .evo-pn.evo-pn__nav.evo-pn--sticky-enabled {
+	position: sticky;
+	top: var(--evo-tabs-total-offset, var(--evo-tabs-sticky-offset, 0px));
+}
+
+.single-product .evo-pn.evo-pn__nav.evo-pn--sticky {
+	position: fixed;
+}
+
+@media (max-width: 767px) {
+	.single-product .evo-pn.evo-pn__nav.evo-pn--mobile-fixed {
+		position: fixed;
+	}
+}
